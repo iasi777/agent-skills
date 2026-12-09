@@ -2,6 +2,8 @@
 
 ## 未发布
 
+- feat: 收录 account-registry 1.0.0，提供非敏感账号路由账本规范、防秘密泄露与防漂移校验脚本及只读冷启动扫描脚本。
+
 - feat: 收录 implement-spec 1.0.0，包含工单基线核对、协调与等待流程。
 
 - feat: 收录项目文档整理技能 maintaining-project-docs 1.0.0。

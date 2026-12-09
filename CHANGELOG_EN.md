@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- feat: Add account-registry 1.0.0 with a non-secret account routing schema, secret-leak and drift validation script, and read-only cold-start discovery helper.
+
 - feat: Add implement-spec 1.0.0 with ticket base verification, coordination and wait procedures.
 
 - feat: Add maintaining-project-docs 1.0.0 for reviewing and maintaining project documentation.

@@ -1,0 +1,19 @@
+profiles:
+  US-demo:
+    region: US
+    persona: Primary US browser persona for web research and sandbox tools
+    root_identities:
+      - google:us-demo
+    guardrails:
+      no_cloak_stop: true
+      no_cross_login: true
+      notes: Long-running notebook tabs may be active; close only your own tabs.
+  KR-demo:
+    region: KR
+    persona: Secondary KR persona for daily check-ins and regional services
+    root_identities:
+      - google:kr-demo
+      - forum:kr-demo
+    guardrails:
+      no_cloak_stop: false
+      no_cross_login: true

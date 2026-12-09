@@ -1,0 +1,53 @@
+accounts:
+  - id: sandbox-kr
+    service: demo-sandbox
+    domains:
+      - dashboard.example.com
+      - api.example.com
+    cloak_profile: KR-demo
+    role: primary
+    aliases:
+      - sandbox
+    auth_mode: api_key_and_session
+    vault_ref: "hermes-sites / demo-sandbox (KR-demo)"
+    mailbox_ref: null
+    tags:
+      - sandbox
+      - free-tier
+    status: active
+    notes: Primary free-tier quota
+    verified_at: "2026-01-15"
+
+  - id: sandbox-us
+    service: demo-sandbox
+    domains:
+      - dashboard.example.com
+      - api.example.com
+    cloak_profile: US-demo
+    role: secondary
+    aliases:
+      - sandbox
+    auth_mode: google_sso
+    sso_via: google:us-demo
+    vault_ref: "hermes-sites / demo-sandbox (US-demo)"
+    mailbox_ref: demo-inbox.json
+    tags:
+      - sandbox
+      - free-tier
+    status: active
+    notes: Secondary quota isolated in US-demo
+    verified_at: "2026-01-15"
+
+  - id: api-only-demo
+    service: demo-api
+    domains:
+      - console.api.example.org
+    cloak_profile: null
+    role: automation
+    auth_mode: api_key
+    vault_ref: "hermes-api / demo-api"
+    tags:
+      - api
+    status: active
+    notes: Script-only API key with no browser profile
+    verified_at: "2026-01-15"

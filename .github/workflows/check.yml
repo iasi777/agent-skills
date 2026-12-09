@@ -17,4 +17,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: python3 -B scripts/check.py
       - run: python3 -B -m unittest discover -s skills/writing-skills/tests -v
+      - run: python3 -B -m unittest discover -s skills/account-registry/tests -v
+      - run: python3 -B skills/account-registry/scripts/check.py --help
+      - run: python3 -B skills/account-registry/scripts/discover.py --help
       - run: python3 -B skills/cf-temp-mail-agent-mail/scripts/mailbox.py --help

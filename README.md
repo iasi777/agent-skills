@@ -6,6 +6,7 @@
 
 | 技能 | 版本 | 用途 |
 | --- | --- | --- |
+| [account-registry](skills/account-registry/SKILL.md) | 1.0.0 | 按非敏感账号路由账本定位 CloakBrowser Profile 与凭据指针，规范同站多号确认、写回和漂移校验 |
 | [implement-spec](skills/implement-spec/SKILL.md) | 1.0.0 | 按工单依赖调度实现，在同一集成分支合并并审查规格的实现 |
 | [maintaining-project-docs](skills/maintaining-project-docs/SKILL.md) | 1.0.0 | 审阅和整理项目文档，核对现行说明、历史记录和操作入口 |
 | [writing-skills](skills/writing-skills/SKILL.md) | 0.7.0 | 编写和维护 Hermes 技能；查询指定运行实例、profile 及安装位置，检查同名冲突 |
@@ -38,6 +39,7 @@ hermes -p <profile> skills tap add iasi777/agent-skills
 
 ## 首次配置
 
+- **账号路由账本（account-registry）**：在运行环境私有目录（默认 `~/apps/account-registry/`，权限 `0700`）中复制 [profiles 示例](skills/account-registry/assets/profiles.example.yaml) 与 [accounts 示例](skills/account-registry/assets/accounts.example.yaml) 并填写非敏感路由与指针。此仓库不包含真实账号、邮箱或凭据；运行环境校验 `.yaml` 账本需要 `PyYAML`，纯标准库环境可使用 `.json` 账本。
 - **writing-skills**：参考 [固定查询入口](skills/writing-skills/references/target-lookup.md)，将示例复制为 `~/.config/writing-skills/hermes-targets.json`，填写你自己的 SSH 别名、容器、Python、代码目录和 `data_root`。它只查询位置，安装仍由技能流程执行。
 - **邮箱管理**：按 [技能说明](skills/cf-temp-mail-agent-mail/SKILL.md)配置 API 地址及必要凭据。凭据放在运行环境中，使用独立的私密文件；此仓库不提供邮箱服务或默认账号。
 
@@ -50,6 +52,9 @@ hermes -p <profile> skills tap add iasi777/agent-skills
 ```sh
 python3 -B scripts/check.py
 python3 -B -m unittest discover -s skills/writing-skills/tests -v
+python3 -B -m unittest discover -s skills/account-registry/tests -v
+python3 -B skills/account-registry/scripts/check.py --help
+python3 -B skills/account-registry/scripts/discover.py --help
 python3 -B skills/cf-temp-mail-agent-mail/scripts/mailbox.py --help
 ```
 

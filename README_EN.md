@@ -6,6 +6,7 @@ Individually installable agent skills, primarily for Hermes workflows. Each pack
 
 | Skill | Version | Purpose |
 | --- | --- | --- |
+| [account-registry](skills/account-registry/SKILL.md) | 1.0.0 | Map accounts to isolated CloakBrowser profiles and credential pointers, enforce multi-account confirmation, and audit registry drift |
 | [implement-spec](skills/implement-spec/SKILL.md) | 1.0.0 | Implement tickets in dependency order, then integrate and review the spec on one branch |
 | [maintaining-project-docs](skills/maintaining-project-docs/SKILL.md) | 1.0.0 | Review and maintain project documentation, including current guidance, historical records and task entry points |
 | [writing-skills](skills/writing-skills/SKILL.md) | 0.7.0 | Author and maintain Hermes skills; locate explicit runtime/profile targets and check installation conflicts |
@@ -38,6 +39,7 @@ For manual installation, clone this repository and copy the complete chosen skil
 
 ## Initial configuration
 
+- **account-registry**: copy [the profile example](skills/account-registry/assets/profiles.example.yaml) and [the account example](skills/account-registry/assets/accounts.example.yaml) into a private runtime directory (default `~/apps/account-registry/`, mode `0700`) and populate non-secret routing metadata and pointers. No real accounts or secrets ship in this repository; validating `.yaml` registries requires `PyYAML` on the runtime host (stdlib-only environments can use `.json`).
 - **writing-skills**: follow [target lookup](skills/writing-skills/references/target-lookup.md). Copy the example to `~/.config/writing-skills/hermes-targets.json` and supply your SSH alias, container, Python, code directory and `data_root`. The lookup only inspects; installation stays in the skill workflow.
 - **Mailbox management**: configure the API base and required credentials as described in [the skill](skills/cf-temp-mail-agent-mail/SKILL.md). Use private files inside the actual runtime. This repository does not provide a mail service or default account.
 
@@ -50,6 +52,9 @@ Python 3.10 or newer is required; no extra Python packages are needed:
 ```sh
 python3 -B scripts/check.py
 python3 -B -m unittest discover -s skills/writing-skills/tests -v
+python3 -B -m unittest discover -s skills/account-registry/tests -v
+python3 -B skills/account-registry/scripts/check.py --help
+python3 -B skills/account-registry/scripts/discover.py --help
 python3 -B skills/cf-temp-mail-agent-mail/scripts/mailbox.py --help
 ```
 
