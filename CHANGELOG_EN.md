@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- feat: Update implement-spec to 1.1.0 from upstream 0cf239c to delegate all hands-on work (including debugging) to fresh subagents, rewrite the draft PR body while keeping closing references, and comment code review reports before marking it ready.
+
 - feat: Add account-registry 1.0.0 with a non-secret account routing schema, secret-leak and drift validation script, and read-only cold-start discovery helper.
 
 - feat: Add implement-spec 1.0.0 with ticket base verification, coordination and wait procedures.

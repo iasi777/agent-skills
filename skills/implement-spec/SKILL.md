@@ -4,10 +4,10 @@ description: "Implement the result of /to-spec and /to-tickets in code."
 disable-model-invocation: true
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
-Implement the spec on one **integration branch** and resolve its tickets according to the issue tracker's conventions. Start every subagent with a fresh context window.
+Implement the spec on one **integration branch** and resolve its tickets according to the issue tracker's conventions. Delegate all hands-on work, including debugging, to subagents, each started with a fresh context window.
 
 For prerequisites and workflow examples, see the [workflow reference](references/workflow.md).
 
@@ -39,4 +39,4 @@ For prerequisites and workflow examples, see the [workflow reference](references
 ## Finish
 
 9. Once all tickets are integrated, call the Skill tool with `code-review` on the integration branch against the recorded starting commit. If it raises findings, send them to one fresh implementer, integrate the fixes, and rerun the affected checks.
-10. When required checks, review fixes, and acceptance are complete, mark the draft PR ready or resolve the tickets through the configured tracker. Report the integration branch, PR if applicable, and any unresolved tickets with their blockers. Remove clean worktrees whose work is integrated.
+10. When required checks, review fixes, and acceptance are complete: if a draft PR exists, rewrite its body (keeping the closing references), comment the code review's reports on it, and mark it ready for review; otherwise resolve the tickets through the configured tracker. Report the integration branch, PR if applicable, and any unresolved tickets with their blockers. Remove clean worktrees whose work is integrated.
